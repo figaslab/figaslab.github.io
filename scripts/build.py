@@ -168,9 +168,10 @@ def media(g, eager=False):
             f'<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Trailer</span></button>')
 
 
-def game_card(g, href, cls='card'):
+def game_card(g, href, cls='card', content='home'):
     cat = CATS[g['category']]
-    return (f'<a class="{cls}" href="{esc(href)}" data-cat="{g["category"]}">'
+    play = esc(play_url(g, content, 'android_card'))
+    return (f'<a class="{cls}" href="{esc(href)}" data-cat="{g["category"]}" data-play="{play}">'
             f'<img src="{asset(g, "icon.png")}" alt="" width="72" height="72" loading="lazy">'
             f'<span class="card-txt"><strong>{tname(g)}</strong>'
             f'<span class="tag">{t(g["tagline"]["en"], g["tagline"]["pt"])}</span>'
@@ -262,7 +263,7 @@ def build_game(g):
         f'<a class="icon-tile" href="{esc(play_url(x, f"back_{s}", "android_back"))}" rel="noopener">'
         f'<img src="{asset(x, "icon.png")}" alt="" width="72" height="72" loading="lazy"><span>{tname(x)}</span></a>'
         for x in rest)
-    more_cards = '\n'.join(game_card(x, f'/{x["slug"]}', 'card compact') for x in more)
+    more_cards = '\n'.join(game_card(x, f'/{x["slug"]}', 'card compact', f'more_{s}') for x in more)
     title = f"{g['name']} · figaslab"
     body = f"""<div class="state-a" aria-live="polite">
 <img src="{asset(g, 'icon.png')}" alt="" width="112" height="112">

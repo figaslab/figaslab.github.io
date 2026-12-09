@@ -22,6 +22,24 @@
     });
   });
 
+  // Android: a tap on a game card opens its Play listing (the tap allows it) and moves this tab to
+  // the game's page, so Back from Play lands on that game. Following the plain link instead would
+  // make the game page jump to Play on its own, and Chrome drops such a page from history.
+  if (d.classList.contains('android')) {
+    document.querySelectorAll('a.card[data-play]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        var page = a.getAttribute('href').replace(/\/?$/, '/') + '?ficar';
+        if (window.open(a.getAttribute('data-play'), '_blank')) {
+          setTimeout(function () { location.href = page; }, 50);
+        } else {
+          location.href = page;
+        }
+      });
+    });
+  }
+
   // trailer: the feature graphic turns into the YouTube player on click
   document.querySelectorAll('[data-yt]').forEach(function (m) {
     m.addEventListener('click', function () {
