@@ -1,137 +1,88 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>figaslab</title>
-<meta name="description" content="figaslab makes free board and puzzle games for Android. Play a friend next to you over Bluetooth or Wi-Fi, no internet needed.">
-<link rel="icon" href="icons/chess.png">
-<style>
-  :root { --bg:#f6f7fb; --card:#ffffff; --ink:#0f172a; --muted:#5b6478; --line:#e3e7ef; --accent:#2f6fed; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0d1220; --card:#161d2f; --ink:#eef1f8; --muted:#9aa4ba; --line:#263049; --accent:#7aa5ff; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:1040px; margin:0 auto; padding:48px 16px 40px; }
-  nav { display:flex; gap:20px; align-items:center; margin-bottom:36px; font-size:.95rem; flex-wrap:wrap; }
-  nav .home { font-weight:700; font-size:1.15rem; color:var(--ink); text-decoration:none; margin-right:auto; }
-  a { color:var(--accent); }
-  h1 { font-size:2.4rem; margin:0 0 8px; letter-spacing:-0.02em; }
-  h2 { font-size:1.25rem; margin:32px 0 8px; }
-  .lead { color:var(--muted); font-size:1.1rem; margin:0 0 36px; max-width:640px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
-  .card { display:flex; gap:14px; align-items:center; padding:14px; background:var(--card); border:1px solid var(--line);
-          border-radius:16px; color:inherit; text-decoration:none; transition:transform .12s, border-color .12s; }
-  .card:hover { transform:translateY(-2px); border-color:var(--accent); }
-  .card img { border-radius:14px; flex:none; }
-  .txt { display:flex; flex-direction:column; }
-  .txt span { color:var(--muted); font-size:.92rem; }
-  .video { display:flex; gap:14px; align-items:center; margin-top:28px; padding:16px; background:var(--card);
-           border:1px solid var(--line); border-radius:16px; }
-  .yt { flex:none; vertical-align:middle; }
-  .doc { max-width:760px; }
-  .doc p, .doc li { color:var(--ink); }
-  .muted { color:var(--muted); }
-  footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem;
-           display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; }
-</style>
+<title>figaslab · free board and puzzle games for Android</title>
+<meta name="description" content="figaslab makes free board, table and puzzle games for Android. Play a friend next to you over Bluetooth or Wi-Fi, no internet needed.">
+<link rel="canonical" href="https://figaslab.github.io/">
+<meta property="og:title" content="figaslab · free board and puzzle games for Android">
+<meta property="og:description" content="figaslab makes free board, table and puzzle games for Android. Play a friend next to you over Bluetooth or Wi-Fi, no internet needed.">
+<meta property="og:url" content="https://figaslab.github.io/">
+<meta property="og:image" content="https://figaslab.github.io/assets/games/sinuca/feature-en.webp">
+<link rel="icon" href="/assets/games/sinuca/icon.png">
+<script>
+(function(){var d=document.documentElement,ua=navigator.userAgent,l;
+try{l=localStorage.getItem('lang')}catch(e){}
+d.setAttribute('data-lang',l||(/^pt/i.test(navigator.language||'')?'pt':'en'));
+var bot=/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless/i.test(ua);
+var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+d.classList.add(!bot&&/Android/i.test(ua)?'android':ios?'ios':'desktop');})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>figaslab</a>
+<nav class="links"><a href="/#games"><span class="en">Games</span><span class="pt">Jogos</span></a><a href="/#about"><span class="en">About</span><span class="pt">Sobre</span></a><a href="#contact"><span class="en">Contact</span><span class="pt">Contato</span></a></nav>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="pt">PT</button><button type="button" data-set-lang="en">EN</button></div>
+</div></header>
 <main>
-  <nav>
-    <a class="home" href="./">figaslab</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-  </nav>
-  <h1>figaslab</h1>
-  <p class="lead">Free board, puzzle and arcade games for Android. Play a friend next to you over Bluetooth or Wi-Fi, no internet needed, or practise against the CPU.</p>
-  <div class="grid">
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.battleship" rel="noopener">
-        <img src="icons/battleship.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Battleship</strong><span>Hide your fleet, hunt theirs.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.cannonball" rel="noopener">
-        <img src="icons/cannonball.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Cannon Ball</strong><span>Real-time cannon duel: blast the balls off the board.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.checkers" rel="noopener">
-        <img src="icons/checkers.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Checkers</strong><span>The classic, with solo puzzles to sharpen your jumps.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.chess" rel="noopener">
-        <img src="icons/chess.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Chess</strong><span>Play a friend or the CPU, and solve chess puzzles.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.dotsandboxes" rel="noopener">
-        <img src="icons/dotsandboxes.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Dots and Boxes</strong><span>Draw lines, close boxes, take the extra turn.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.connectfour" rel="noopener">
-        <img src="icons/connectfour.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Four in a Row</strong><span>Drop discs and line up four before they do.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.gomoku" rel="noopener">
-        <img src="icons/gomoku.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Gomoku</strong><span>Five stones in a row wins.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.hex" rel="noopener">
-        <img src="icons/hex.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Hex</strong><span>Link your two sides of the board before your rival links theirs.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.arrowsmath" rel="noopener">
-        <img src="icons/arrowsmath.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Lane Math</strong><span>Merge numbered blocks and bank the biggest piles.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.arrows" rel="noopener">
-        <img src="icons/arrows.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Lane Rush</strong><span>Clear the board one arrow at a time, faster than your rival.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.letterrush" rel="noopener">
-        <img src="icons/letterrush.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Letter Rush</strong><span>Swipe hidden words out of the letter grid.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.mahjong" rel="noopener">
-        <img src="icons/mahjong.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Mahjong</strong><span>Match free tiles and clear the layout.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.mancala" rel="noopener">
-        <img src="icons/mancala.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Mancala</strong><span>Sow seeds, chain extra turns, capture.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.matchten" rel="noopener">
-        <img src="icons/matchten.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Match Ten</strong><span>Find pairs that add up to 10.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.ninemensmorris" rel="noopener">
-        <img src="icons/ninemensmorris.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Nine Men&#x27;s Morris</strong><span>Form mills, take men, block your rival.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.quarrydoor" rel="noopener">
-        <img src="icons/quarrydoor.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Quarry Door</strong><span>Race to the door, build walls, play action cards.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.reversi" rel="noopener">
-        <img src="icons/reversi.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Reversi</strong><span>Outflank and flip your way to the most discs.</span></span>
-      </a>
-      <a class="card" href="https://play.google.com/store/apps/details?id=com.devfigas.sinucabrasil" rel="noopener">
-        <img src="icons/sinucabrasil.png" alt="" width="64" height="64">
-        <span class="txt"><strong>Sinuca Brasil</strong><span>Brazilian snooker, solo or head to head.</span></span>
-      </a>
-  </div>
-  <div class="video">
-    <svg class="yt" viewBox="0 0 28 20" width="28" height="20" aria-label="YouTube"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>
-    <span>We publish a gameplay trailer of each game on <strong>YouTube</strong>, linked from its Google Play page.
-    Our upload tool uses YouTube API Services; see our <a href="privacy.html#youtube">Privacy Policy</a> and
-    <a href="terms.html">Terms of Service</a>.</span>
-  </div>
-  <footer>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <span><svg class="yt" viewBox="0 0 28 20" width="28" height="20" aria-label="YouTube"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg> Trailers published with YouTube API Services</span>
-    <span>Contact: <a href="mailto:figas.dev@gmail.com">figas.dev@gmail.com</a></span>
-  </footer>
+<section class="wrap featured" aria-labelledby="feat-name">
+<div class="feat-card">
+<button type="button" class="media has-video" data-yt="L1IoALDx3v8" aria-label="Play the Sinuca Brasil trailer"><img class="en" src="/assets/games/sinuca/feature-en.webp" alt="" width="1024" height="500"><img class="pt" src="/assets/games/sinuca/feature-pt.webp" alt="" width="1024" height="500"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Trailer</span></button>
+<div class="feat-txt">
+<span class="pill"><span class="en">Featured</span><span class="pt">Em destaque</span></span>
+<div class="feat-id"><img src="/assets/games/sinuca/icon.png" alt="" width="80" height="80"><div><h1 id="feat-name">Sinuca Brasil</h1><span class="muted"><span class="en">Table &amp; action</span><span class="pt">Mesa &amp; ação</span> · <span class="en">Free</span><span class="pt">Grátis</span></span></div></div>
+<p class="feat-tag"><span class="en">Brazilian snooker: solo, Bluetooth, Wi-Fi or online tournaments.</span><span class="pt">Sinuca brasileira: solo, Bluetooth, Wi-Fi ou torneios online.</span></p>
+<div class="actions"><a class="badge not-ios" href="https://play.google.com/store/apps/details?id=com.devfigas.sinucabrasil&amp;referrer=utm_source%3Dfigaslab_site%26utm_medium%3Dweb%26utm_content%3Dhome_featured" rel="noopener"><img class="en" src="/assets/badges/play-en.png" alt="Get it on Google Play" width="180" height="54"><img class="pt" src="/assets/badges/play-pt.png" alt="Disponível no Google Play" width="180" height="54"></a><a class="btn ghost" href="/sinuca?ficar"><span class="en">See the game</span><span class="pt">Ver o jogo</span></a></div>
+</div>
+</div>
+</section>
+
+<section class="wrap games" id="games" aria-labelledby="games-h">
+<div class="sec-head"><h2 id="games-h"><span class="en">All games</span><span class="pt">Todos os jogos</span></h2><span class="muted"><span class="en">18 free games for Android</span><span class="pt">18 jogos grátis para Android</span></span></div>
+<div class="chips" role="group" aria-label="Filter"><button type="button" class="chip on" data-filter="all"><span class="en">All</span><span class="pt">Todos</span></button><button type="button" class="chip" data-filter="board"><span class="en">Board</span><span class="pt">Tabuleiro</span></button><button type="button" class="chip" data-filter="table"><span class="en">Table &amp; action</span><span class="pt">Mesa &amp; ação</span></button><button type="button" class="chip" data-filter="words"><span class="en">Words &amp; numbers</span><span class="pt">Palavras &amp; números</span></button><button type="button" class="chip" data-filter="puzzle">Puzzle</button></div>
+<div class="grid">
+<a class="card" href="/battleship" data-cat="board"><img src="/assets/games/battleship/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Battleship</strong><span class="tag"><span class="en">Hide your fleet, hunt theirs.</span><span class="pt">Esconda sua frota e cace a do rival.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/cannonball" data-cat="table"><img src="/assets/games/cannonball/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Cannon Ball</strong><span class="tag"><span class="en">Real-time cannon duel: blast the balls off the board.</span><span class="pt">Duelo de canhões em tempo real: derrube as bolas da mesa.</span></span><span class="cat"><span class="en">Table &amp; action</span><span class="pt">Mesa &amp; ação</span></span></span></a>
+<a class="card" href="/checkers" data-cat="board"><img src="/assets/games/checkers/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Checkers</strong><span class="tag"><span class="en">The classic, with solo puzzles to sharpen your jumps.</span><span class="pt">O clássico das damas, com desafios solo para treinar.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/chess" data-cat="board"><img src="/assets/games/chess/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Chess</strong><span class="tag"><span class="en">Play a friend or the CPU, and solve chess puzzles.</span><span class="pt">Jogue com um amigo ou contra a CPU e resolva desafios.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/dotsandboxes" data-cat="board"><img src="/assets/games/dotsandboxes/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Dots and Boxes</strong><span class="tag"><span class="en">Draw lines, close boxes, take the extra turn.</span><span class="pt">Trace linhas, feche quadrados e ganhe a vez extra.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/fourinarow" data-cat="board"><img src="/assets/games/fourinarow/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong><span class="en">Four in a Row</span><span class="pt">Quatro em Linha</span></strong><span class="tag"><span class="en">Drop discs and line up four before they do.</span><span class="pt">Solte as fichas e alinhe quatro antes do rival.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/gomoku" data-cat="board"><img src="/assets/games/gomoku/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Gomoku</strong><span class="tag"><span class="en">Five stones in a row wins.</span><span class="pt">Cinco pedras em linha vencem.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/hex" data-cat="board"><img src="/assets/games/hex/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Hex</strong><span class="tag"><span class="en">Link your two sides of the board before your rival links theirs.</span><span class="pt">Ligue os seus dois lados do tabuleiro antes do rival.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/lanemath" data-cat="words"><img src="/assets/games/lanemath/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Lane Math</strong><span class="tag"><span class="en">Merge numbered blocks and bank the biggest piles.</span><span class="pt">Junte blocos numerados e guarde as maiores pilhas.</span></span><span class="cat"><span class="en">Words &amp; numbers</span><span class="pt">Palavras &amp; números</span></span></span></a>
+<a class="card" href="/lanerush" data-cat="puzzle"><img src="/assets/games/lanerush/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Lane Rush</strong><span class="tag"><span class="en">Clear the board one arrow at a time, faster than your rival.</span><span class="pt">Limpe o tabuleiro seta a seta, mais rápido que o rival.</span></span><span class="cat">Puzzle</span></span></a>
+<a class="card" href="/letterrush" data-cat="words"><img src="/assets/games/letterrush/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Letter Rush</strong><span class="tag"><span class="en">Swipe hidden words out of the letter grid.</span><span class="pt">Encontre as palavras escondidas na grade de letras.</span></span><span class="cat"><span class="en">Words &amp; numbers</span><span class="pt">Palavras &amp; números</span></span></span></a>
+<a class="card" href="/mahjong" data-cat="puzzle"><img src="/assets/games/mahjong/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Mahjong</strong><span class="tag"><span class="en">Match free tiles and clear the layout.</span><span class="pt">Combine as peças livres e limpe a mesa.</span></span><span class="cat">Puzzle</span></span></a>
+<a class="card" href="/mancala" data-cat="board"><img src="/assets/games/mancala/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Mancala</strong><span class="tag"><span class="en">Sow seeds, chain extra turns, capture.</span><span class="pt">Semeie, encadeie jogadas extras e capture.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/matchten" data-cat="words"><img src="/assets/games/matchten/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Match Ten</strong><span class="tag"><span class="en">Find pairs that add up to 10.</span><span class="pt">Encontre pares que somam 10.</span></span><span class="cat"><span class="en">Words &amp; numbers</span><span class="pt">Palavras &amp; números</span></span></span></a>
+<a class="card" href="/ninemensmorris" data-cat="board"><img src="/assets/games/ninemensmorris/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Nine Men&#x27;s Morris</strong><span class="tag"><span class="en">Form mills, take men, block your rival.</span><span class="pt">Forme moinhos, capture peças, bloqueie o rival.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/quarrydoor" data-cat="board"><img src="/assets/games/quarrydoor/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Quarry Door</strong><span class="tag"><span class="en">Race to the door, build walls, play action cards.</span><span class="pt">Corra até a porta, levante paredes, jogue cartas de ação.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/reversi" data-cat="board"><img src="/assets/games/reversi/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Reversi</strong><span class="tag"><span class="en">Outflank and flip your way to the most discs.</span><span class="pt">Cerque e vire peças até ter a maioria.</span></span><span class="cat"><span class="en">Board</span><span class="pt">Tabuleiro</span></span></span></a>
+<a class="card" href="/sinuca" data-cat="table"><img src="/assets/games/sinuca/icon.png" alt="" width="72" height="72" loading="lazy"><span class="card-txt"><strong>Sinuca Brasil</strong><span class="tag"><span class="en">Brazilian snooker: solo, Bluetooth, Wi-Fi or online tournaments.</span><span class="pt">Sinuca brasileira: solo, Bluetooth, Wi-Fi ou torneios online.</span></span><span class="cat"><span class="en">Table &amp; action</span><span class="pt">Mesa &amp; ação</span></span></span></a>
+</div>
+</section>
+
+<section class="wrap" id="about"><div class="about">
+<div><h2><span class="en">About figaslab</span><span class="pt">Sobre o figaslab</span></h2>
+<p><span class="en">figaslab is an independent studio making free board, table and puzzle games for Android.</span><span class="pt">O figaslab é um estúdio independente que faz jogos grátis de tabuleiro, mesa e puzzle para Android.</span></p></div>
+<div><h3><span class="en">Two players, no internet</span><span class="pt">Dois jogadores, sem internet</span></h3>
+<p><span class="en">Play a friend next to you over Bluetooth or Wi-Fi, or practise against the CPU.</span><span class="pt">Jogue com quem está do lado por Bluetooth ou Wi-Fi, ou treine contra a CPU.</span></p></div>
+<div><h3><span class="en">Trailers on YouTube</span><span class="pt">Trailers no YouTube</span></h3>
+<p><span class="en">We publish a gameplay trailer of each game on YouTube, linked from its Google Play page. Our upload tool uses YouTube API Services; see our </span><span class="pt">Publicamos um trailer de cada jogo no YouTube, linkado na página dele na Google Play. Nossa ferramenta de envio usa YouTube API Services; veja a </span><a href="/privacy.html#youtube"><span class="en">Privacy Policy</span><span class="pt">Política de Privacidade</span></a>.</p></div>
+</div></section>
 </main>
+<footer class="foot" id="contact"><div class="wrap foot-in">
+<a href="/privacy.html"><span class="en">Privacy Policy</span><span class="pt">Política de Privacidade</span></a>
+<a href="/terms.html"><span class="en">Terms of Service</span><span class="pt">Termos de Serviço</span></a>
+<span><svg class="yt" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg> <span class="en">Trailers published with YouTube API Services</span><span class="pt">Trailers publicados com YouTube API Services</span></span>
+<span class="push"><span class="en">Contact</span><span class="pt">Contato</span>: <a href="mailto:figas.dev@gmail.com">figas.dev@gmail.com</a></span>
+</div></footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
