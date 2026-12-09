@@ -9,7 +9,7 @@
   "games": [
     { "slug": "battleship", "package": "com.devfigas.battleship", "name": "Battleship", "category": "board",
       "tagline": { "en": "Hide your fleet, hunt theirs.", "pt": "Esconda sua frota e cace a do rival." } },
-    { "slug": "cannonball", "package": "com.devfigas.cannonball", "name": "Cannon Ball", "category": "table",
+    { "slug": "cannonball", "package": "com.devfigas.cannonball", "name": "Cannon Ball", "category": "table", "modes": "solo_online",
       "tagline": { "en": "Real-time cannon duel: blast the balls off the board.", "pt": "Duelo de canhões em tempo real: derrube as bolas da mesa." } },
     { "slug": "checkers", "package": "com.devfigas.checkers", "name": "Checkers", "category": "board",
       "tagline": { "en": "The classic, with solo puzzles to sharpen your jumps.", "pt": "O clássico das damas, com desafios solo para treinar." } },

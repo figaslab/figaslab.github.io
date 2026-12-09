@@ -15,7 +15,7 @@
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
       var f = c.getAttribute('data-filter');
-      chips.forEach(function (x) { x.classList.toggle('on', x === c); });
+      chips.forEach(function (x) { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
       document.querySelectorAll('.games .card').forEach(function (card) {
         card.hidden = f !== 'all' && card.getAttribute('data-cat') !== f;
       });
@@ -113,6 +113,27 @@
     if (window.ResizeObserver) new ResizeObserver(queue).observe(strip); else window.addEventListener('resize', queue);
     new MutationObserver(function () { strip.scrollLeft = 0; queue(); })
       .observe(d, { attributes: true, attributeFilter: ['data-lang'] });
+    update();
+  });
+
+  // horizontal rows (home "Discover", "More games"): prev/next buttons scroll by most of a view
+  document.querySelectorAll('[data-scroller]').forEach(function (sec) {
+    var strip = sec.querySelector('.hscroll'), btns = sec.querySelectorAll('[data-step]');
+    if (!strip || !btns.length) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)'), raf = 0;
+    function update() {
+      raf = 0;
+      var sl = strip.scrollLeft, max = strip.scrollWidth - strip.clientWidth;
+      btns.forEach(function (b) { b.disabled = b.getAttribute('data-step') < 0 ? sl <= 2 : sl >= max - 2; });
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(update); }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        strip.scrollBy({ left: b.getAttribute('data-step') * strip.clientWidth * 0.9, behavior: reduce.matches ? 'auto' : 'smooth' });
+      });
+    });
+    strip.addEventListener('scroll', queue, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(queue).observe(strip); else window.addEventListener('resize', queue);
     update();
   });
 })();
