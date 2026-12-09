@@ -313,7 +313,15 @@ def build_game(g):
 </div>
 {media(g, eager=True)}
 </section>
-<section class="wrap shots-sec"><h2>{t("Screenshots", "Telas")}</h2><div class="shots">{shots}</div></section>
+<section class="wrap shots-sec">
+<div class="shots-head"><h2>{t("Screenshots", "Telas")}</h2>
+<div class="shots-nav" hidden>
+<button type="button" class="shots-btn" data-dir="-1"><span class="sr en">Previous screenshots</span><span class="sr pt">Telas anteriores</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="shots-btn" data-dir="1"><span class="sr en">Next screenshots</span><span class="sr pt">Próximas telas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div></div>
+<div class="shots" tabindex="0" role="region" aria-label="Screenshots">{shots}</div>
+<div class="shots-rail" aria-hidden="true" hidden><i></i></div>
+</section>
 {about}
 <section class="wrap more"><h2>{t("More games from figaslab", "Mais jogos do figaslab")}</h2><div class="grid">{more_cards}</div></section>
 </main>
