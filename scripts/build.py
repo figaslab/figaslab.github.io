@@ -193,15 +193,15 @@ FOOTER = f"""<footer class="foot" id="contact"><div class="wrap">
 </div></footer>"""
 
 
-def badge(g, content, cls=''):
-    return (f'<a class="badge {cls}" href="{esc(play_url(g, content))}" rel="noopener">'
+def badge(g, content, cls='', medium='web'):
+    """The official Google Play badge: every link to the store uses it, so people know where it goes."""
+    return (f'<a class="badge {cls}" href="{esc(play_url(g, content, medium))}" rel="noopener">'
             f'<img class="en" src="/assets/badges/play-en.png" alt="Get it on Google Play" width="180" height="54">'
             f'<img class="pt" src="/assets/badges/play-pt.png" alt="Disponível no Google Play" width="180" height="54"></a>')
 
 
 def install_btn(g, content, medium='web', cls=''):
-    return (f'<a class="btn install {cls}" href="{esc(play_url(g, content, medium))}" rel="noopener">'
-            f'{t("Install", "Instalar")}</a>')
+    return badge(g, content, cls, medium)
 
 
 def feature_imgs(g, eager=False):
@@ -374,7 +374,7 @@ def build_game(g):
     near_rows = '\n'.join(
         f'<div class="row-game"><img class="app-icon" src="{asset(x, "icon.png")}" alt="" width="56" height="56" loading="lazy">'
         f'<span class="card-txt"><strong>{tname(x)}</strong><span class="cat">{cat_t(x)}</span><span class="tag">{t(x["tagline"]["en"], x["tagline"]["pt"])}</span></span>'
-        f'<a class="btn install small" href="{esc(play_url(x, f"back_{s}", "android_back"))}" rel="noopener">{t("Install", "Instalar")}</a></div>'
+        f'{badge(x, f"back_{s}", "small", "android_back")}</div>'
         for x in near)
     rest_icons = '\n'.join(
         f'<a class="icon-tile" href="{esc(play_url(x, f"back_{s}", "android_back"))}" rel="noopener">'
@@ -393,7 +393,7 @@ def build_game(g):
 {header()}
 <main class="wrap narrow">
 <div class="origin"><img class="app-icon" src="{asset(g, 'icon.png')}" alt="" width="56" height="56"><span class="card-txt"><strong>{tname(g)}</strong><span class="tag">{t("Not installed yet?", "Ainda não instalou?")}</span></span>
-<a class="btn install small" href="{esc(play_url(g, s, 'android_back'))}">{t("Install", "Instalar")}</a></div>
+{badge(g, s, 'small', 'android_back')}</div>
 <h1 class="back-h">{t(f"{len(others)} more free games from figaslab", f"Mais {len(others)} jogos grátis do figaslab")}</h1>
 <p class="muted">{t("Same studio: free board, table and puzzle games to play solo or with a friend.",
                      "Do mesmo estúdio: jogos grátis de tabuleiro, mesa e puzzle, para jogar solo ou com um amigo.")}</p>
@@ -414,7 +414,7 @@ def build_game(g):
 <div class="hero-id"><img class="app-icon hero-icon" src="{asset(g, 'icon.png')}" alt="" width="96" height="96">
 <div class="hero-name"><h1 id="game-h">{tname(g)}</h1><a class="studio" href="/">figaslab</a><span class="hero-sub">{t("Android phones and tablets", "Celulares e tablets Android")}</span></div></div>
 {facts(g)}
-<div class="cta desktop-only">{install_btn(g, s)}<span class="cta-note">{icon(I_PHONE, size=18)}{t("Free on Google Play for Android", "Grátis na Google Play para Android")}</span></div>
+<div class="cta desktop-only">{install_btn(g, s)}<span class="cta-note">{icon(I_PHONE, size=18)}{t("Free for Android phones and tablets", "Grátis para celulares e tablets Android")}</span></div>
 <div class="cta android-only">{install_btn(g, s, cls='wide')}</div>
 <div class="get ios-only">
 <div><strong>{t("This game is for Android", "Este jogo é para Android")}</strong>

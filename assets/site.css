@@ -74,6 +74,10 @@ html[data-lang=pt] [data-set-lang=pt],html[data-lang=en] [data-set-lang=en]{back
 .btn.wide{width:100%}
 .badge{display:inline-block;line-height:0;border-radius:8px}
 .badge img{width:168px;height:auto}
+.badge{flex:none}
+.badge.small img{width:128px}
+.badge.wide img{width:200px}
+.badge:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .link-btn{display:inline-flex;align-items:center;gap:2px;background:none;border:0;color:var(--primary-ink);font:500 .9375rem/1.25rem var(--font);min-height:44px;padding:0 4px 0 0;cursor:pointer}
 .round-btn{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .15s,opacity .15s,box-shadow .15s}
