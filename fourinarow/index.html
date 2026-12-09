@@ -30,11 +30,13 @@ d.classList.add('going');
 addEventListener('pageshow',function(e){if(e.persisted)back();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)back();});
 setTimeout(back,4000);
-location.href="https://play.google.com/store/apps/details?id=com.devfigas.connectfour&referrer=utm_source%3Dfigaslab_site%26utm_medium%3Dandroid%26utm_content%3Dfourinarow";})();
+var u="https://play.google.com/store/apps/details?id=com.devfigas.connectfour&referrer=utm_source%3Dfigaslab_site%26utm_medium%3Dandroid%26utm_content%3Dfourinarow",m=/[?&]src=([a-z0-9_-]{1,30})/i.exec(location.search),a=navigator.userAgent,s=m?m[1].toLowerCase():/Instagram/.test(a)?'instagram':/FBAN|FBAV|FB_IAB/.test(a)?'facebook':'';
+if(s)u=u.replace('utm_source%3Dfigaslab_site','utm_source%3D'+s);
+location.href=u;})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=6e3e0a66">
+<link rel="stylesheet" href="/assets/site.css?v=61ec9e0f">
 </head>
 <body>
 <div class="state-a" aria-live="polite">
@@ -162,6 +164,6 @@ location.href="https://play.google.com/store/apps/details?id=com.devfigas.connec
 <p class="disclaimer"><span class="en">Google Play and the Google Play logo are trademarks of Google LLC. figaslab is an independent studio.</span><span class="pt">Google Play e o logotipo do Google Play são marcas da Google LLC. O figaslab é um estúdio independente.</span></p>
 </div></footer>
 </div>
-<script src="/assets/site.js?v=6e3e0a66" defer></script>
+<script src="/assets/site.js?v=61ec9e0f" defer></script>
 </body>
 </html>

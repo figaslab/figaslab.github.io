@@ -90,6 +90,10 @@ d.classList.add(!bot&&/Android/i.test(ua)?'android':ios?'ios':'desktop');})();
 # Android visitors go straight to Play, once per tab. location.href (not replace) keeps this page in
 # history, so Back from Play lands here, and the second visit shows the other games instead of
 # bouncing to Play again. ?ficar (or ?stay) turns the redirect off.
+# The Play referrer names where the visitor came from, so Play Console splits installs by origin:
+# ?src=<name> in the link wins (e.g. the Instagram bio link uses ?src=instagram); otherwise the
+# in-app browsers of Instagram and Facebook are told apart by their user agent; anything else
+# stays figaslab_site.
 REDIRECT_SCRIPT = """<script>
 (function(){var d=document.documentElement;if(!d.classList.contains('android'))return;
 if(/[?&](ficar|stay)\\b/.test(location.search)){d.classList.add('stay');return;}
@@ -101,7 +105,9 @@ d.classList.add('going');
 addEventListener('pageshow',function(e){if(e.persisted)back();});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)back();});
 setTimeout(back,4000);
-location.href=%(url)s;})();
+var u=%(url)s,m=/[?&]src=([a-z0-9_-]{1,30})/i.exec(location.search),a=navigator.userAgent,s=m?m[1].toLowerCase():/Instagram/.test(a)?'instagram':/FBAN|FBAV|FB_IAB/.test(a)?'facebook':'';
+if(s)u=u.replace('utm_source%%3Dfigaslab_site','utm_source%%3D'+s);
+location.href=u;})();
 </script>"""
 
 
